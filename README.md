@@ -1,16 +1,28 @@
-# React + Vite
+# World Cup 2026 Simulator
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Team Members
+- Samuel Ewusi Dadzie
 
-Currently, two official plugins are available:
+## Purpose of the Project
+This project is an interactive World Cup 2026 tournament simulator that lets users enter or randomize match scores to generate group standings and automatically populate the knockout bracket through to a champion.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Tools Utilized
+- React (Vite template)
+- Vite
+- Tailwind CSS
+- lucide-react (icons)
+- FlagCDN (country flags)
+- Wikipedia API (for official third-place mapping table data)
 
-## React Compiler
+## Challenges and How We Overcame Them
+- **Styling setup issues:** We encountered Tailwind installation/version changes that required using the correct Tailwind v4 workflow. We resolved this by aligning the project configuration with the supported Tailwind CLI behavior and verifying styles in the Vite dev server.
+- **Bracket dependency resolution:** Knockout rounds require winners/losers from earlier matches. We addressed this by building a consistent token-resolution system (e.g., `W73`, `RU101`) so teams propagate correctly through the bracket.
+- **Tie-breaking logic:** Standings and third-place qualification require multiple tie-break rules. We implemented tie resolution using points, goal difference, goals scored, head-to-head subsets, fair play, and a deterministic fallback.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Credits / Frameworks / APIs
+- React: https://react.dev/
+- Vite: https://vitejs.dev/
+- Tailwind CSS: https://tailwindcss.com/
+- lucide-react: https://lucide.dev/
+- FlagCDN: https://flagcdn.com/
+- Wikipedia API (MediaWiki): https://www.mediawiki.org/wiki/API:Main_page
